@@ -9,6 +9,7 @@ The [README](https://github.com/darek-margas/esphome-tesla-ble-multi#readme) is 
 - **[How it works](How-it-works)**: turn-taking between cars, sessions kept across a hand-over, finding a car from its VIN, scanning, recovery from stuck links. Each with the problem that made it necessary.
 - **[Reading the log](Reading-the-log)**: what the common messages mean, which ones are normal and which ones need attention.
 - **[Placement and signal](Placement-and-signal)**: where to put the ESP32, what signal levels to expect, and when to use more than one.
+- **[Build options](Build-options)**: what the component and our packages set in the ESP-IDF configuration (PEM for stored keys, fitting a 4 MB board), and what to copy into your own YAML.
 
 ## In one paragraph
 

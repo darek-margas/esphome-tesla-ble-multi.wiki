@@ -4,6 +4,7 @@
 - [How it works](How-it-works)
 - [Reading the log](Reading-the-log)
 - [Placement and signal](Placement-and-signal)
+- [Build options](Build-options)
 
 **Links**
 - [README](https://github.com/darek-margas/esphome-tesla-ble-multi#readme)
