@@ -8,6 +8,7 @@ What the component sets in the ESP-IDF configuration, what our board configs cha
 |---|---|
 | `CONFIG_BT_GATTC_CACHE_NVS_FLASH` | Caches each car's Bluetooth service table, so a reconnect after a hand-over skips service discovery. |
 | `CONFIG_BT_LOG_HCI_TRACE_LEVEL_ERROR` | Stops every planned hand-over logging Bluetooth HCI warnings. |
+| `CONFIG_BT_LOG_BTM_TRACE_LEVEL_ERROR` | Stops every hand-over logging `BT_BTM: Deleting unpaired device`. Harmless: Teslas never bond over Bluetooth; the car pairing is the key stored on the ESP32. |
 | `CONFIG_MBEDTLS_PEM_WRITE_C`, `CONFIG_MBEDTLS_PEM_PARSE_C` | Each car's private key is stored as PEM text. ESPHome 2026.10 builds Mbed TLS without PEM, which breaks the build. Worse, without PEM **reading** the stored key couldn't be loaded at boot, so a new key would be made and every car would need pairing again. |
 
 ## Fitting a 4 MB board
