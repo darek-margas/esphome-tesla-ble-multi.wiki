@@ -10,6 +10,7 @@ The [README](https://github.com/darek-margas/esphome-tesla-ble-multi#readme) is 
 - **[Reading the log](Reading-the-log)**: what the common messages mean, which ones are normal and which ones need attention.
 - **[Placement and signal](Placement-and-signal)**: where to put the ESP32, what signal levels to expect, and when to use more than one.
 - **[Build options](Build-options)**: what the component and our packages set in the ESP-IDF configuration (PEM for stored keys, fitting a 4 MB board), and what to copy into your own YAML.
+- **[Memory](Memory)**: measuring the RAM that's really free, what freed it on a two-car classic ESP32, how many cars fit, and decoding a crash.
 
 ## In one paragraph
 

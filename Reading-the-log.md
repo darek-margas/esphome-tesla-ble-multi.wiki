@@ -33,6 +33,7 @@ Each line about a car starts with its name, for example `[Bluey]`. A log of a fe
 | `pausing restarts for 30 min` | The radio stays wedged. Send a log. |
 | `TX queue full … refused` | Sending stalled for a long time. Send a log. |
 | `Session info status not OK … KEY_NOT_ON_WHITELIST` | The car doesn't know this ESP32's key: pair it (**Pair** button, then key card). |
+| `CRASH DETECTED ON PREVIOUS BOOT` / `Reason: Abort` | The previous run crashed. Keep that build's `firmware.elf` and decode the backtrace; see [Memory](Memory). |
 | `Not found within 120 s - check the VIN, or press Find Car with the car nearby` | The search didn't see the car. Check the VIN, or bring the car closer. |
 
 ## Turning up detail

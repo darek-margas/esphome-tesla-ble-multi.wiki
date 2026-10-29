@@ -21,6 +21,10 @@ A 4 MB chip leaves 1.75 MB for each of the two OTA slots. With ESPHome 2026.10 t
 
 If your own YAML for a 4 MB board stops with `All app partitions are too small`, delete its `captive_portal:` line. The generic ESP32 config is 4 MB too but still fits (its Xtensa code is smaller than the C6 RISC-V code), so it and the 8 MB boards keep the captive portal.
 
+## Memory (RAM)
+
+Running short of RAM is a different problem from fitting in flash: see [Memory](Memory) for the Wi-Fi buffer options and what else frees RAM.
+
 ## ESPHome's suggestions you may see
 
 - `Set flash_chip: generic under esp32 > framework > advanced to save IRAM` and `Bootloader supports SRAM1 as IRAM (+40KB)`: optional ESPHome tips about memory. The firmware works without them. Only consider them if a future build runs short of IRAM.

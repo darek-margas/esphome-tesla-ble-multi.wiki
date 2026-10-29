@@ -28,6 +28,7 @@ These come from a real two-car setup: one car at about −55 dBm, the other move
 - Any supported board works. Turn-taking was built for the **classic ESP32**, which can't hold two Tesla links at once.
 - Newer chips (S3, C3, C6, C5) are fine, and turn-taking costs them nothing.
 - A board with an **external antenna** connector is the strongest option for a far car.
+- **RAM sets the number of cars.** A classic ESP32 without PSRAM fits two cars once trimmed; for a third, use a second ESP32 or a board with PSRAM. See [Memory](Memory).
 
 ## More than one ESP32
 
