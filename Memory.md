@@ -69,9 +69,9 @@ Measured on the same Shelly Plus 1, two cars:
 
 | Change | Effect |
 |---|---|
-| No `web_server`, no `captive_portal` | together with the line below: lowest point 10–18 KB → **32.7 KB**; Heap Free ~87 KB → ~102 KB |
+| No `web_server`, no `captive_portal` | together with the line below: lowest point 10–18 KB → 25–33 KB; Heap Free ~87 KB → ~102 KB |
 | Fewer Wi-Fi receive buffers: `CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM: "6"` (default 10, ~1.6 KB each, always held), `CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM: "16"` (default 32) | (included above) |
-| `exclude_entities` for entities you don't use (each one is an object in RAM) | a few KB; per entity, roughly 100–150 B (estimate) |
+| `exclude_entities` for entities you don't use | 22 entities (11 per car) freed **about 10 KB**: roughly 400 B per entity, counting its name, state, callbacks and API bookkeeping |
 | No fallback Wi-Fi hotspot (`wifi: ap: !remove`) once the captive portal is gone | small; it also silences ESPHome's "AP is configured but neither captive_portal nor web_server" warning |
 
 When `web_server` and `captive_portal` come from a shared package, remove them per device. The web server's OTA entry needs an `id` in the package so it can be removed too:
@@ -102,7 +102,8 @@ Things that were not worth it:
 
 ## How many cars per ESP32
 
-- **Classic ESP32 without PSRAM:** two cars fit once trimmed as above, with about 33 KB at the lowest point. A third car would need roughly another 15–20 KB (an estimate, not measured). That would leave it back near the margin where the crash happened. Use a second ESP32 for a third car (see [Placement and signal](Placement-and-signal)).
+- **Classic ESP32 without PSRAM:** two cars fit once trimmed as above. On the Shelly that left Heap Free at about 110 KB and, at the lowest point after boot, 25–33 KB of usable memory. The low point varies from boot to boot with timing: it's lowest when a car's session setup coincides with the API sending every entity's state.
+- **A third car doesn't fit there.** At about 400 B per entity, a car's ~110 entities alone need around 40 KB, before its sessions and Bluetooth client. Use a second ESP32 (see [Placement and signal](Placement-and-signal)).
 - **Boards with PSRAM** (e.g. ESP32-S3 with 8 MB PSRAM) don't have this problem. ESPHome can put the Bluetooth stack's memory in PSRAM (`esp32_ble: use_psram: true`).
 
 ## If it crashes anyway
